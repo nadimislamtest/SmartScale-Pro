@@ -17,7 +17,7 @@ import com.getcapacitor.BridgeActivity;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
-import java.util.Base64;
+import android.util.Base64;
 
 public class MainActivity extends BridgeActivity {
     private WebView appWebView;
@@ -35,7 +35,7 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public boolean savePdf(String base64, String fileName) {
             try {
-                byte[] bytes = Base64.getDecoder().decode(base64);
+                byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
                 String safeName = (fileName == null || !fileName.endsWith(".pdf")) ? "smartscale-report.pdf" : fileName;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     ContentValues values = new ContentValues();
