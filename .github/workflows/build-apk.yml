@@ -30,6 +30,10 @@ jobs:
             cp "android/app/src/main/res/mipmap-${density}/ic_launcher.png" "android/app/src/main/res/mipmap-${density}/ic_launcher_round.png"
           done
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+      - name: Install SmartScale native PDF and print bridge
+        run: |
+          mkdir -p android/app/src/main/java/com/shimul/smartscalepro
+          cp android-template/MainActivity.java android/app/src/main/java/com/shimul/smartscalepro/MainActivity.java
       - run: chmod +x android/gradlew
       - run: cd android && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
